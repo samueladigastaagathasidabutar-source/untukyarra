@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Yarra ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:sans-serif;
+background:linear-gradient(135deg,#ff6a88,#ff99ac);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+}
+
+.box{
+position:absolute;
+background:rgba(255,255,255,0.2);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+text-align:center;
+animation:pop 0.5s;
+width:90%;
+max-width:400px;
+}
+
+@keyframes pop{
+from{transform:scale(0);}
+to{transform:scale(1);}
+}
+
+.pin{
+display:flex;
+gap:10px;
+justify-content:center;
+}
+
+.pin input{
+width:55px;
+height:65px;
+font-size:30px;
+border:none;
+border-radius:10px;
+text-align:center;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:15px;
+font-size:18px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+}
+
+.move{
+position:absolute;
+}
+
+p{
+line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- PAGE 1 PIN -->
+
+<div class="box" id="page1">
+
+<h2>Masukin PIN</h2>
+
+<div class="pin">
+
+<input maxlength="1" class="pinInput">
+<input maxlength="1" class="pinInput">
+<input maxlength="1" class="pinInput">
+<input maxlength="1" class="pinInput">
+
+</div>
+
+<p style="font-size:14px;">ayo sayang tebak pin nya apa</p>
+
+</div>
+
+
+
+<!-- PAGE 2 -->
+
+<div class="box" id="page2" style="display:none;">
+
+<h2>Tunggu dulu 😳</h2>
+
+<p>Sayang yarra siap?</p>
+
+<button onclick="next2()">Siap ❤️</button>
+
+</div>
+
+
+
+<!-- PAGE 3 -->
+
+<div class="box" id="page3" style="display:none;">
+
+<h2>Tangkap samuel dulu 😝</h2>
+
+<button class="move" id="btnMove">Klik aku</button>
+
+</div>
+
+
+
+<!-- PAGE 4 PESAN -->
+
+<div class="box" id="page4" style="display:none;">
+
+<h2>Happy Valentine ❤️</h2>
+
+<p>
+happy valentine cintakuuu, duniakuuu, wanita tercantikkuuu, yarra kesayangann samuelll
+</p>
+
+<p>
+aku ga biasa ngasih kata kata manis di hari spesial sebenarnya, tpi demi kamuuu, cantiknya akuuu
+</p>
+
+<p>
+sayangggkuuu, terimakasihhh sudah mau nerimaa akuuu sudah ngertiin aku, aku seneng banget kamu ada di dunia akuuu, jadi penyemangat akuu, bener bener secinta itu aku sama kamuu, kamu buat aku bahagiaaa walaupun kadang kita berantem, tapi tetep ajaa cinta aku ke kamu makin banyakkk 🤭🤭
+</p>
+
+<p>
+jangan pernah bosen sama aku, jangan berpaling dari akuu, kamu ga bole sama cowo lain, kamu cuman boleh sama akuu
+</p>
+
+<p>
+love u always cantikuu duniakuu ♥️♥️
+</p>
+
+</div>
+
+
+
+<script>
+
+
+var pinBenar="1811";
+
+
+var inputs=document.querySelectorAll(".pinInput");
+
+
+inputs[0].focus();
+
+inputs.forEach((input,index)=>{
+
+input.addEventListener("input",()=>{
+
+if(input.value && index<3){
+
+inputs[index+1].focus();
+
+}
+
+checkPin();
+
+});
+
+});
+
+
+function checkPin(){
+
+var pin="";
+
+inputs.forEach(i=> pin+=i.value);
+
+if(pin===pinBenar){
+
+page1.style.display="none";
+page2.style.display="block";
+
+}
+
+}
+
+
+
+function next2(){
+
+page2.style.display="none";
+page3.style.display="block";
+
+moveBtn();
+
+}
+
+
+
+var btn=document.getElementById("btnMove");
+
+btn.addEventListener("click",()=>{
+
+page3.style.display="none";
+page4.style.display="block";
+
+});
+
+
+function moveBtn(){
+
+setInterval(()=>{
+
+btn.style.top=Math.random()*200+"px";
+btn.style.left=Math.random()*200+"px";
+
+},600);
+
+}
+
+
+</script>
+
+
+</body>
+</html>
